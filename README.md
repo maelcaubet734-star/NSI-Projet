@@ -16,7 +16,7 @@ Jeu d'exploration de labyrinthe en 2D développé en Python avec **Pygame**. Le 
    pip install pygame
    Lancer le jeu depuis le dossier du projet : python 2D lab.py
    
-# Contrôles
+### Contrôles
 
 Déplacer la boule : Flèches directionnelles ou touches Z / Q / S / D
 
@@ -26,15 +26,15 @@ Nouveau labyrinthe : R
 
 Quitter : Échap ou fermeture de la fenêtre
 
-# Organisation de l'équipe et répartition des tâches
+### Organisation de l'équipe et répartition des tâches
 
 L'équipe travaille de manière transversale afin d'éviter une séparation rigide entre le code, l'interface web et les éléments visuels :
 
-# Développement & gameplay : génération du labyrinthe, déplacements, collisions, caméra, mini-carte, condition de sortie et suivi du dépôt.
+### Développement & gameplay : génération du labyrinthe, déplacements, collisions, caméra, mini-carte, condition de sortie et suivi du dépôt.
 
 Visuels, intégration & site web (dont Axel) : création des éléments visuels/textures, participation à leur intégration et leurs tests dans le programme Python, ainsi que mise à jour de la page HTML.
 
-# Suivi et progression
+### Suivi et progression
 
 Historique Git : commits réguliers structurés (ex. feat(...) : ..., fix(...) : ..., docs(...) : ...) pour suivre l'évolution du projet.
 
