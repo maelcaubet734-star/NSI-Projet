@@ -15,7 +15,7 @@ Jeu d'exploration de labyrinthe en 2D développé en Python avec **Pygame**. Le 
 1. Installer **Pygame** si nécessaire :
    ```bash
    pip install pygame
-   Lancer le jeu depuis le dossier du projet : python main.py
+   Lancer le jeu depuis le dossier du projet : python 2D lab.py
    
 ## Contrôles
 
