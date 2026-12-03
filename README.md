@@ -9,13 +9,6 @@ Jeu d'exploration de labyrinthe en 2D développé en Python avec **Pygame**. Le 
 - Caméra centrée sur le joueur, effet d'éclairage progressif et mini-carte en temps réel.
 - Détection de la sortie avec écran de victoire et régénération rapide d'une nouvelle partie.
 - Page de présentation HTML associée au projet.
-
-## Installation et lancement
-
-1. Installer **Pygame** si nécessaire :
-   ```bash
-   pip install pygame
-   Lancer le jeu depuis le dossier du projet : python 2D lab.py
    
 ## Contrôles
 
