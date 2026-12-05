@@ -3,7 +3,6 @@ import os
 import random
 import pygame
 
-
 def creer_bip(frequence, duree_ms, volume=0.25, forme="carre"):
     try:
         if not pygame.mixer.get_init():
@@ -24,16 +23,15 @@ def creer_bip(frequence, duree_ms, volume=0.25, forme="carre"):
 
 
 def creer_fanfare_victoire(volume=0.32):
-    """Génère une fanfare de victoire nette qui s'enchaîne après la coupure du fond."""
     try:
         if not pygame.mixer.get_init():
             pygame.mixer.init(frequency=22050, size=-16, channels=1)
         taux = 22050
         notes = [
-            (523.25, 0.14),  # C5
-            (659.25, 0.14),  # E5
-            (783.99, 0.14),  # G5
-            (1046.50, 0.45), # C6
+            (523.25, 0.14),
+            (659.25, 0.14),
+            (783.99, 0.14),
+            (1046.50, 0.45),
         ]
         buf = bytearray()
         for freq, duree in notes:
@@ -49,7 +47,6 @@ def creer_fanfare_victoire(volume=0.32):
         return pygame.mixer.Sound(buffer=bytes(buf))
     except Exception:
         return None
-
 
 class GestionnaireAudio:
     PISTES_FOND = [
@@ -105,7 +102,6 @@ class GestionnaireAudio:
             self.musique_active = False
 
     def couper_son_fond(self):
-        """Coupe immédiatement la musique/son d'ambiance en cours."""
         try:
             if pygame.mixer.get_init():
                 pygame.mixer.music.stop()
@@ -114,7 +110,6 @@ class GestionnaireAudio:
             pass
 
     def declencher_victoire(self):
-        """Coupe le son d'ambiance puis joue le son de victoire."""
         if self.victoire_jouee:
             return
         self.victoire_jouee = True
@@ -122,14 +117,12 @@ class GestionnaireAudio:
         self.jouer(self.son_victoire)
 
     def basculer_ambiance_r(self):
-        """Appui sur R : passe à un autre son d'ambiance et le démarre."""
         if not self.pistes:
             return
         suivant = (self.index_piste + 1) % len(self.pistes) if len(self.pistes) > 1 else 0
         self.jouer_musique(suivant)
 
     def gerer_touche(self, evenement_ou_touche):
-        """Permet de réagir facilement à la touche R (pygame.K_r ou 'r')."""
         if evenement_ou_touche in (pygame.K_r, "r", "R"):
             self.basculer_ambiance_r()
             return True
