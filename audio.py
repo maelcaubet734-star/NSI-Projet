@@ -2,7 +2,6 @@ import math
 import random
 import pygame
 
-
 def creer_son(frequences, duree_ms, volume=0.2, forme="sinus", bruit=False):
     try:
         if not pygame.mixer.get_init():
@@ -33,7 +32,6 @@ def creer_son(frequences, duree_ms, volume=0.2, forme="sinus", bruit=False):
         return pygame.mixer.Sound(buffer=bytes(buf))
     except Exception:
         return None
-
 
 class GestionnaireAudio:
     def __init__(self):
