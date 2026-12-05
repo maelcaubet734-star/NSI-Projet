@@ -5,7 +5,6 @@ from audio import GestionnaireAudio
 from modele import ModeleLabyrinthe
 from rendu import RenduLabyrinthe
 
-
 def main():
     pygame.init()
     pygame.display.set_caption("Grand Labyrinthe Magique 2D")
