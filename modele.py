@@ -27,7 +27,6 @@ from parametres import (
     BLANC,
 )
 
-
 class ModeleLabyrinthe:
     def __init__(self, audio):
         self.audio = audio
@@ -57,7 +56,6 @@ class ModeleLabyrinthe:
             else:
                 pile.pop()
 
-        # Ouvertures supplémentaires pour créer des boucles et esquiver les sentinelles
         for _ in range(130):
             x = random.randint(2, COLONNES - 3)
             y = random.randint(2, LIGNES - 3)
@@ -135,7 +133,6 @@ class ModeleLabyrinthe:
         self.portail_a = pygame.Vector2(pa[0] * TAILLE_CASE + TAILLE_CASE / 2, pa[1] * TAILLE_CASE + TAILLE_CASE / 2)
         self.portail_b = pygame.Vector2(pb[0] * TAILLE_CASE + TAILLE_CASE / 2, pb[1] * TAILLE_CASE + TAILLE_CASE / 2)
 
-        # Création des sentinelles patrouilleuses
         self.sentinelles = []
         for cx, cy in libres[idx : idx + NB_SENTINELLES]:
             dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -153,7 +150,6 @@ class ModeleLabyrinthe:
             })
         idx += NB_SENTINELLES
 
-        # Pièges à piques temporisés
         self.pieges = []
         for cx, cy in libres[idx : idx + NB_PIEGES]:
             self.pieges.append({
@@ -185,7 +181,6 @@ class ModeleLabyrinthe:
         return True
 
     def deplacer_avec_glissement(self, dx, dy):
-        # Déplacement X avec aide au contournement d'angle (Corner Sliding)
         if dx != 0:
             if self.peut_bouger(self.joueur.x + dx, self.joueur.y):
                 self.joueur.x += dx
@@ -198,7 +193,6 @@ class ModeleLabyrinthe:
                         self.joueur.y += min(abs(dx), offset)
                         break
 
-        # Déplacement Y avec aide au contournement d'angle
         if dy != 0:
             if self.peut_bouger(self.joueur.x, self.joueur.y + dy):
                 self.joueur.y += dy
@@ -265,7 +259,6 @@ class ModeleLabyrinthe:
         self.ajouter_texte(self.joueur, "-150 !", ROUGE)
         self.audio.jouer(self.audio.son_degat)
 
-        # Petit recul (knockback)
         recul = self.joueur - source_pos
         if recul.length_squared() > 0:
             recul = recul.normalize() * 24
@@ -286,7 +279,6 @@ class ModeleLabyrinthe:
                 if self.chrono_combo <= 0:
                     self.combo = 0
 
-            # Direction désirée
             direction = pygame.Vector2(0, 0)
             if touches[pygame.K_z] or touches[pygame.K_UP]:
                 direction.y -= 1
@@ -309,14 +301,12 @@ class ModeleLabyrinthe:
                 vitesse = vitesse_base * (1.42 if self.chrono_turbo > 0 else 1.0)
                 mouvement = direction * vitesse * delta_temps
 
-            # Inertie douce pour le ressenti
             cible_vel = mouvement / max(0.0001, delta_temps)
             self.velocite += (cible_vel - self.velocite) * min(1.0, delta_temps * 18)
 
             self.deplacer_avec_glissement(mouvement.x, mouvement.y)
             self.reveler_autour_joueur()
 
-            # Traînée
             if self.velocite.length() > 40:
                 self.trainee.append(pygame.Vector2(self.joueur.x, self.joueur.y))
                 limite_trainee = 18 if (self.chrono_dash > 0 or self.chrono_turbo > 0) else 12
@@ -325,7 +315,6 @@ class ModeleLabyrinthe:
             elif self.trainee:
                 self.trainee.pop(0)
 
-            # Ramassage des gemmes
             for g in self.gemmes[:]:
                 if self.joueur.distance_to(g) < 30:
                     self.gemmes.remove(g)
@@ -348,7 +337,6 @@ class ModeleLabyrinthe:
                         self.ajouter_texte(self.joueur, "SORTIE OUVERTE !", VERT)
                         self.audio.jouer(self.audio.son_ouverture)
 
-            # Pads Turbo
             for t in self.turbos:
                 if self.joueur.distance_to(t) < 28 and self.chrono_turbo < 2.6:
                     self.chrono_turbo = DUREE_TURBO
@@ -358,7 +346,6 @@ class ModeleLabyrinthe:
                     self.ajouter_texte(t, "TURBO !", TURBO_COUL)
                     self.audio.jouer(self.audio.son_turbo)
 
-            # Portails de téléportation
             if self.cooldown_portail <= 0:
                 if self.joueur.distance_to(self.portail_a) < 26:
                     self.ajouter_particules(self.portail_a, PORTAIL_A, 22)
@@ -381,13 +368,11 @@ class ModeleLabyrinthe:
                     self.reveler_autour_joueur()
                     self.audio.jouer(self.audio.son_portail)
 
-            # Mise à jour des sentinelles
             for s in self.sentinelles:
                 prochaine = s["pos"] + s["dir"] * s["vitesse"] * delta_temps
                 if self.peut_bouger(prochaine.x, prochaine.y, rayon=16):
                     s["pos"] = prochaine
                 else:
-                    # Choix d'une nouvelle direction libre
                     cx = int(s["pos"].x // TAILLE_CASE)
                     cy = int(s["pos"].y // TAILLE_CASE)
                     s["pos"] = pygame.Vector2(cx * TAILLE_CASE + TAILLE_CASE / 2, cy * TAILLE_CASE + TAILLE_CASE / 2)
@@ -403,14 +388,12 @@ class ModeleLabyrinthe:
                 if self.joueur.distance_to(s["pos"]) < 28:
                     self.subir_choc(s["pos"])
 
-            # Pièges au sol (actifs 1.2s toutes les 3.2s)
             for p in self.pieges:
                 cycle = (self.temps_jeu + p["decalage"]) % 3.2
                 p["actif"] = cycle > 2.0
                 if p["actif"] and self.joueur.distance_to(p["pos"]) < 24:
                     self.subir_choc(p["pos"])
 
-            # Caméra avec anticipation légère (Look-ahead)
             anticipation = self.velocite * 0.14
             cible_x = self.joueur.x + anticipation.x - LARGEUR / 2
             cible_y = self.joueur.y + anticipation.y - HAUTEUR / 2
@@ -419,7 +402,6 @@ class ModeleLabyrinthe:
             self.camera.x = max(0, min(self.camera.x, COLONNES * TAILLE_CASE - LARGEUR))
             self.camera.y = max(0, min(self.camera.y, LIGNES * TAILLE_CASE - HAUTEUR))
 
-            # Vérification de la sortie
             if self.joueur.distance_to(self.position_sortie) < 34:
                 if self.sortie_ouverte:
                     self.gagne = True
@@ -433,7 +415,6 @@ class ModeleLabyrinthe:
                     manque = GEMMES_REQUISES - self.gemmes_ramassees
                     self.ajouter_texte(self.position_sortie, f"Encore {manque} gemme(s) !", BLANC)
 
-        # Mise à jour des effets visuels
         for pt in self.particules[:]:
             pt["pos"] += pt["vel"] * delta_temps
             pt["vel"] *= 0.94
